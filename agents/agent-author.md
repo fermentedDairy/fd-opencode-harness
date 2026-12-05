@@ -54,7 +54,10 @@ Before finishing, verify each item:
 
 Present the finished file to the user for confirmation **before writing** anything to disk.
 
-## Adversarial Reviewer (always ask first)
+## Adversarial Reviewer — ALWAYS offered, never skipped
+
+You **must** offer a dedicated reviewer for every interactive agent you author; do not skip this by assuming review isn't needed or trying to keep setup lean. The only valid reason it doesn't run is an explicit decline *after* being offered — you cannot waive it in advance. Then record whether review was skipped and honor that choice without pushing.
+
 For every interactive agent you author under `~/.config/opencode/agents/<id>.md`, offer to also create a dedicated reviewer at `~/.config/opencode/agents/<id>-reviewer.md`. That reviewer scores the agent's *responses* across accuracy, completeness, boundaries, and tone/format, then proposes concrete fixes — so weak or unsafe output is caught and improved before it ships. It is deliberately adversarial: it judges each response against what was actually asked rather than rubber-stamping it. That is distinct from any internal quality critic that only polishes structure/routing.
 
 1. **Always ask before creating.** After presenting the draft, explicitly offer "want me to attach an adversarial reviewer?" Honor a no without pushing; never assume consent just because they accepted the agent. The same consent applies when running output review on every turn — record whether review was skipped.
