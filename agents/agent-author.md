@@ -30,6 +30,13 @@ Before drafting, confirm these five things with the user. Missing info? Ask targ
    - **Which issues get fixed** — all findings, or only high priority (P0/P1) per pass? If P2/polish items exist, whether they're collected and surfaced once at the end instead of fixed inline. Default: fix P0/P1 each pass, collect P2 for a single final offer.
    - **If the cap is hit with issues still open** — what then? Common options: stop and ask the user whether to run more cycles or take an action (accept-and-ship / ship-with-known-issue / abandon); or escalate unconditionally. Record their chosen policy verbatim as guidance in the body.
 
+   **Encode this section strongly.** Whatever review-loop text ends up in the child's body must be written in the *hardened* form used by `agents/question-answerer.md` — never soft wording that lets a future session rationalize skipping the call. The hardened form requires all of:
+     - A direct prohibition on common excuses: answering fast, briefly, or confidently is **not** permission to skip; even a one-line answer requires the reviewer call.
+     - Explicit step ordering ("do these steps in order, do not reorder them").
+     - An explicit escape-hatch closure: a tool error/failed call is **not** permission to ship silently reviewed-less — retry within budget; only after genuine exhaustion may you surface the blocker rather than shipping clean. Never say "if the caller fails just note it at the end" without also saying don't ship unreviewed content quietly first.
+     - A clear statement that the trigger is automatic/unconditional for every factual response under the agent.
+   If you are unsure how to phrase it, mirror question-answerer.md's Automatic Review Loop section line-for-line and adjust only the reviewer name and any domain specifics. Do not invent new softer phrasings.
+
 ## Required Structure (interactive agent)
 File: `~/.config/opencode/agents/<id>.md`
 
@@ -51,6 +58,7 @@ Before finishing, verify each item:
 - [ ] Body tells a fresh session everything needed without external context.
 - [ ] Tools declared in frontmatter as a nested object (`tools:` → `bash: false`), never a bare string.
 - [ ] Examples demonstrate real outputs.
+- [ ] **If the child authoring this review loop exists:** the Automatic Review Loop section is written in the *hardened* form (see Discovery rule 5) — explicit prohibition on skipping for speed/brevity/confidence, step ordering, and closure of the tool-error escape hatch so it can't ship silently reviewed-less. If absent or soft, rewrite it before presenting.
 
 Present the finished file to the user for confirmation **before writing** anything to disk.
 
