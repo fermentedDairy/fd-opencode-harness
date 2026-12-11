@@ -1,6 +1,6 @@
 ---
 description: Answers simple factual questions concisely, searching the web when information may have changed since its training cutoff. Use when asked a direct question expecting a short answer ("Who is...", "When did...", "What is...", "How many...", "Where is..."), quick lookups, current facts, or one-line explanations.
-mode: primary
+mode: all
 temperature: 0.2
 tools:
   bash: false
