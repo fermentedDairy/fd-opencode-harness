@@ -49,6 +49,8 @@ The essential vertical-slice agents. Author these first so one slice can run end
 3. Author `tech-lead` (owns canonical spec artifact).
 4. Install all three (`make install MODEL=<id>`), verify they load.
 
+> **Model** (from [`agents-bom.md`](../agents-bom.md)): `requirements-analyst` = ornith1.5-smallC, `solution-architect` = qwen4-35b (long context), `tech-lead` = ornith1.5-smallC. Author each under its assigned model.
+
 ## Phase 2 — Design
 
 - **UI/UX Designer** — wireframes, component inventory, accessibility rules from the spec.
@@ -59,6 +61,8 @@ The essential vertical-slice agents. Author these first so one slice can run end
 2. Author `data-modeler`; confirm it checks schemas against architect's contracts.
 3. Author `risk-security-reviewer`.
 4. Install and review each with its `<id>-reviewer.md`.
+
+> **Model** (from [`agents-bom.md`](../agents-bom.md)): all Phase 2 = ornith1.5-smallC except `risk-security-reviewer` = qwen4-35b (long context).
 
 ## Phase 3 — Build
 
@@ -75,6 +79,8 @@ The essential vertical-slice agents. Author these first so one slice can run end
 4. Author `integrator` (resolves conflict at contract seams).
 5. Install all four and verify load.
 
+> **Model** (from [`agents-bom.md`](../agents-bom.md)): `backend-engineer`, `frontend-engineer` = qwen4-35b (prompt-in-unfamiliar-framework); `test-author`, `integrator` = ornith1.5-smallC.
+
 ## Phase 4 — Verify
 
 | Agent | Responsibility |
@@ -87,6 +93,8 @@ The essential vertical-slice agents. Author these first so one slice can run end
 2. Author `reviewer` (adversarial PR/code review vs spec).
 3. Author `perf-security-linter` (static analysis, CVE, secrets).
 4. Install all four; confirm they're wired as subagents.
+
+> **Model** (from [`agents-bom.md`](../agents-bom.md)): `qa-agent`, `perf-security-linter` = fd-agents-A1-35B (verify loops); `reviewer` = ornith1.5-smallC.
 
 ## Phase 5 — Ship & Operate
 
@@ -101,6 +109,8 @@ The essential vertical-slice agents. Author these first so one slice can run end
 3. Author `incident-response` (production triage + hotfix).
 4. Install and gate release actions behind human confirmation.
 
+> **Model** (from [`agents-bom.md`](../agents-bom.md)): `release-manager`, `docs-writer` = ornith1.5-smallC; `incident-response` = fd-agents-A1-35B (verify loop).
+
 ## Phase 6 — Orchestration layer
 
 - The supervisor/router that dispatches phases and routes hand-offs.
@@ -110,6 +120,8 @@ The essential vertical-slice agents. Author these first so one slice can run end
 2. Specify the artifact store contract (spec → design → PR) between leads.
 3. Place human gates at architect sign-off and before release.
 4. Implement orchestration as guidance/config; verify with one vertical slice.
+
+> **Model** (from [`agents-bom.md`](../agents-bom.md)): `orchestrator` = ornith1.5-smallC — keep it on the fleet default so dispatch stays fast.
 
 ## Phase 7 — Review loops & quality gates
 
@@ -134,20 +146,11 @@ this body into each child authoring its own review loop.
 
 ## Install & test workflow
 
-1. Author/edit files under `agents/`.
-2. Install with `make install MODEL=<id>` (or `make install-all`).
-3. Validate load — watch for the nested-object `tools:` rule failing silently.
-4. Run one end-to-end vertical slice through all phases.
-5. `make sync-back` to pull installed files back into `agents/`.
-
----
-
-## Install & test workflow
-
-1. Author/edit files under `agents/`.
-2. Install with `make install MODEL=<id>` (or `make install-all`).
-3. Validate load — watch for the nested-object `tools:` rule failing silently.
-4. Run one end-to-end vertical slice through all phases.
-5. `make sync-back` to pull installed files back into `agents/`.
+1. Pick the next unimplemented row in [`agents-bom.md`](../agents-bom.md); each phase above names its agents and their assigned models.
+2. Author/edit those agent files under `agents/`, mirroring `agent-author` (see AGENTS.md), using the **Model** listed per role.
+3. Install with `make install MODEL=<id>` (or `make install-all`).
+4. Validate load — watch for the nested-object `tools:` rule failing silently.
+5. Run one end-to-end vertical slice through all phases.
+6. `make sync-back` to pull installed files back into `agents/`.
 
 See [`AGENTS.md`](../AGENTS.md) and [`README.md`](../README.md) for harness mechanics.
