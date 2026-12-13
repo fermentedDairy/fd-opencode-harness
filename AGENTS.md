@@ -23,10 +23,7 @@ Full command list lives in [`README.md`](./README.md). The non-obvious bits wort
 ## Adding or editing an agent
 
 Author under `agents/`, then install (`make install-all`; sync-back first when picking up
-someone's in-flight changes). **Define or change an agent via the agent authorer
-(`agent-author`) rather than hand-writing** — it drives the required interview (name → description
-→ scope → boundaries → automatic-review rules), enforces frontmatter shape + nested-object
-`tools:` rule, encodes review loops in the hardened form, and asks for confirmation before writing.
+someone's in-flight changes). **Agent `.md` files must be authored exclusively through `agent-author`. Never create, edit, or reformat an agent `.md` by hand — there is no legitimate manual-authoring path in this repo; a human cannot write or modify any agent file directly.** Route every new or changed agent through `agent-author`, which enforces every rule you can't safely guess on its own: the required Discovery interview (name → description → scope → boundaries → automatic-review rules), correct frontmatter shape including the nested-object `tools:` field that silently fails to load otherwise, and the *hardened* review-loop form. It also refuses to write anything until you confirm. If any step of your process looks like writing an agent file outside `agent-author`, stop.
 
 Mirror canonical examples rather than inventing format: `agent-author.md`,
 `agent-author-reviewer.md`, `question-answerer.md`, `question-answerer-reviewer.md`.

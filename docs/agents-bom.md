@@ -39,8 +39,7 @@ role only; reviewers are optional but recommended for all ✅ / 🛠 rows.
 
 ### How to use this BOM
 
-1. Pick the next unimplemented row in phase order and author its `.md` under `agents/`,
-   mirroring `agent-author.md` structure (process → reference material → boundaries).
+1. Pick the next unimplemented row in phase order and author its `.md` under `agents/` **exclusively via `agent-author` — never create or edit an agent file by hand**, mirroring `agent-author.md`'s structure (process → reference material → boundaries).
 2. **Assign a model** before marking it done — set the Model cell from `—` to the concrete
    model id you want for that agent, and mirror it in the file's frontmatter/body if the agent
    drives its own session. The current roster uses a tight **three-model cluster** to keep LLM

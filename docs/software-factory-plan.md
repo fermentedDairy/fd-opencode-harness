@@ -147,7 +147,7 @@ this body into each child authoring its own review loop.
 ## Install & test workflow
 
 1. Pick the next unimplemented row in [`agents-bom.md`](../agents-bom.md); each phase above names its agents and their assigned models.
-2. Author/edit those agent files under `agents/`, mirroring `agent-author` (see AGENTS.md), using the **Model** listed per role.
+2. Author/edit those agent files under `agents/` **only through `agent-author` and never by hand**, mirroring `agent-author`'s structure (see AGENTS.md), using the **Model** listed per role.
 3. Install with `make install MODEL=<id>` (or `make install-all`).
 4. Validate load — watch for the nested-object `tools:` rule failing silently.
 5. Run one end-to-end vertical slice through all phases.
