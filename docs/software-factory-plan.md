@@ -1,0 +1,153 @@
+# Software Factory Agent Plan
+
+A software factory works best as a pipeline of specialized agents that hand off work
+between them. This doc describes the phased build-out;
+[`agents-bom.md`](../agents-bom.md) tracks which roles are implemented.
+
+## Orchestration model
+
+- **Supervisor / router**: a lightweight orchestrator receives the request and
+  dispatches to a phase lead.
+- Each phase has one **lead** agent that fans out to specialists and reconciles outputs.
+- Hand-offs go through an explicit **artifact store** (spec → design → PR), so each
+  agent sees prior context without re-deriving it.
+- Human gates sit at architect sign-off and before release.
+
+---
+
+## Phase 0 — Foundations & guardrails (do first)
+
+Lock down conventions *before* authoring anything:
+
+- Format against existing canonical files (`agent-author.md`, `question-answerer.md`):
+  - `description:` with actionable triggers ("Use when…").
+  - `mode:` ∈ {`primary`, `subagent`, `all`}.
+  - optional `temperature`.
+  - `tools:` declared as a **nested object** (`bash: false`) — never a bare string like
+    `read-only`, which silently fails to load on this build.
+- Decide target home per role:
+  - interactive/subagent roles → `~/.config/opencode/agents/<id>.md`
+  - prompt-driven capabilities → `~/.agents/skills/<id>/SKILL.md`
+- Naming/id rules (kebab-case, no collisions in the install dir).
+
+1. Lock format conventions by diffing against `agent-author.md` / `question-answerer.md`.
+2. Pick and record the target home for each planned role.
+3. Finalize kebab-case id/naming rules; confirm no collisions against installed agents.
+
+## Phase 1 — Core pipeline roster
+
+The essential vertical-slice agents. Author these first so one slice can run end to end.
+
+| Agent | Responsibility | Key capability |
+| --- | --- | --- |
+| Requirements Analyst | Vague asks → clear specs | Ambiguous intent → user stories + acceptance criteria |
+| Solution Architect | Stack choice, system boundaries & APIs | Constraints → architecture diagram + interface contracts |
+| Tech Lead / Spec Owner | Owns canonical spec others follow | Single source of truth for downstream work |
+
+1. Author `requirements-analyst` (intent → user stories + acceptance criteria).
+2. Author `solution-architect` (stack, boundaries, interface contracts).
+3. Author `tech-lead` (owns canonical spec artifact).
+4. Install all three (`make install MODEL=<id>`), verify they load.
+
+## Phase 2 — Design
+
+- **UI/UX Designer** — wireframes, component inventory, accessibility rules from the spec.
+- **Data Modeler** — schemas, migrations, relationships; validates against architect's API contracts.
+- **Risk / Security Reviewer** — threat-models early, flags compliance concerns before code exists.
+
+1. Author `ui-designer`.
+2. Author `data-modeler`; confirm it checks schemas against architect's contracts.
+3. Author `risk-security-reviewer`.
+4. Install and review each with its `<id>-reviewer.md`.
+
+## Phase 3 — Build
+
+| Agent | Responsibility |
+| --- | --- |
+| Backend Engineer | Implements services against the architect's contracts |
+| Frontend Engineer | Implements UI per designer, consuming backend stubs in parallel |
+| Test Author | Writes unit/integration/e2e tests alongside features (not after) |
+| Integrator | Wires modules together, resolves conflicts at contract seams |
+
+1. Author `backend-engineer` (implements against contracts).
+2. Author `frontend-engineer` (parallel with backend stubs).
+3. Author `test-author` (tests authored alongside features).
+4. Author `integrator` (resolves conflict at contract seams).
+5. Install all four and verify load.
+
+## Phase 4 — Verify
+
+| Agent | Responsibility |
+| --- | --- |
+| QA Agent | Runs test suites, reproduces failures, triages by severity |
+| Reviewer (PR critic) | Adversarial review: correctness, edge cases, style drift vs spec |
+| Perf / Security Linter | Static analysis, dependency CVE scan, secret detection |
+
+1. Author `qa-agent` (suite runner + severity triage).
+2. Author `reviewer` (adversarial PR/code review vs spec).
+3. Author `perf-security-linter` (static analysis, CVE, secrets).
+4. Install all four; confirm they're wired as subagents.
+
+## Phase 5 — Ship & Operate
+
+| Agent | Responsibility |
+| --- | --- |
+| Release Manager | Version bumps, changelog, CI/CD gating |
+| Docs Writer | API docs, runbooks, user guides derived from actual code |
+| Incident Response | Triage + hotfix on production signals |
+
+1. Author `release-manager` (versioning, changelog, CI/CD gating).
+2. Author `docs-writer` (API/runbook/user guides from real code).
+3. Author `incident-response` (production triage + hotfix).
+4. Install and gate release actions behind human confirmation.
+
+## Phase 6 — Orchestration layer
+
+- The supervisor/router that dispatches phases and routes hand-offs.
+- Implemented as orchestration config/guidance rather than a new "agent" per se.
+
+1. Define the orchestrator's phase-dispatch routing rules.
+2. Specify the artifact store contract (spec → design → PR) between leads.
+3. Place human gates at architect sign-off and before release.
+4. Implement orchestration as guidance/config; verify with one vertical slice.
+
+## Phase 7 — Review loops & quality gates
+
+For every agent producing factual or behavioral output, attach an adversarial reviewer
+(`<id>-reviewer.md`) using the **hardened** form so it can't be silently skipped:
+
+- Direct prohibition on skipping for speed/brevity/confidence; even a one-line answer
+  requires the reviewer call.
+- Explicit step ordering ("do these steps in order, do not reorder them").
+- Closed escape hatch: a tool error is *not* permission to ship quietly reviewed-less —
+  retry within budget; only after genuine exhaustion may you surface the blocker.
+- Trigger stated as automatic/unconditional under the agent's scope.
+
+Mirror `question-answerer.md`'s Automatic Review Loop section line-for-line when writing
+this body into each child authoring its own review loop.
+
+1. Add `<id>-reviewer.md` to every producer role from Phases 1–5.
+2. Write all review-loop bodies in the hardened form.
+3. Sanity-check each loop against the four hardened criteria above.
+
+---
+
+## Install & test workflow
+
+1. Author/edit files under `agents/`.
+2. Install with `make install MODEL=<id>` (or `make install-all`).
+3. Validate load — watch for the nested-object `tools:` rule failing silently.
+4. Run one end-to-end vertical slice through all phases.
+5. `make sync-back` to pull installed files back into `agents/`.
+
+---
+
+## Install & test workflow
+
+1. Author/edit files under `agents/`.
+2. Install with `make install MODEL=<id>` (or `make install-all`).
+3. Validate load — watch for the nested-object `tools:` rule failing silently.
+4. Run one end-to-end vertical slice through all phases.
+5. `make sync-back` to pull installed files back into `agents/`.
+
+See [`AGENTS.md`](../AGENTS.md) and [`README.md`](../README.md) for harness mechanics.

@@ -1,6 +1,6 @@
 ---
 description: Guides the creation of other OpenCode agents through a structured interview, then produces a clean, self-contained agent file. Use when asked to build/create/write/generate an agent or skill, or "make me an agent that...".
-mode: primary
+mode: all
 temperature: 0.1
 tools:
   bash: false
