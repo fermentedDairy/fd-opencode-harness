@@ -26,10 +26,14 @@ Legend: ✅ implemented · 🛠 in progress · ⬜ not started · ➖ deferred /
 | 5 | incident-response | `agent-incident-response.md` | primary | fd-agents-A1-35B | ⬜ | production triage + hotfix (verify loop) |
 | 6 | orchestrator | `agent-orchestrator.md` | primary | fd-ornith1.5-35b-smallC | ⬜ | supervisor/router; config-level, not a new agent per se |
 
-## Reviewers (hardened form) — attach to each factual/behavioral producer
+## Reviewers (hardened form) — authored alongside each producer
 
-Every role that emits output should have an `<id>-reviewer.md`. Status below is the **parent**
-role only; reviewers are optional but recommended for all ✅ / 🛠 rows.
+Every role that emits output has a paired `<id>-reviewer.md`, written and installed during the
+same phase as its parent via `agent-author` (see "Authoring reviewers alongside agents" in
+[`software-factory-plan.md`](./software-factory-plan.md)). The reviewer's hardened review loop
+tracks the exact contract its parent hands off. Status here reflects the **parent** row; the
+paired reviewer shares it. All reviewers from a completed phase get batch-reviewed together at
+phase end, then remain improvable thereafter.
 
 | Parent | Reviewer id | File | Status |
 | --- | --- | --- | --- |
@@ -67,7 +71,7 @@ so switches stay cheap on this card.
 | Role | Model | Decode | Notes |
 | --- | --- | --- | --- |
 | Fleet default (~10 agents) | `fd-ornith1.5-35b-smallC` | ~79 tok/s | Agentic RL recipe — tuned for search→tool→verify fan-out. Covers requirements-analyst, tech-lead, ui-designer, data-modeler, test-author, integrator, reviewer, release-manager, docs-writer, orchestrator. |
-| Long-context / unknown-stack coding | `fd-qwen4-35b` | ~51 tok/s | Native M-token context via hybrid attention + n-gram embeddings → best fit for whole-repo design or prompt-in-unfamiliar-framework work. Covers solution-architect, risk-security-reviewer, backend-engineer, frontend-engineer. Slower decode is acceptable where capacity dominates rate. Architecture verified A3B-active (256 experts top-8). |
+| Long-context / unknown-stack coding | `fd-qwen4-35b` | ~51 tok/s | Native M-token context via hybrid attention + n-gram embeddings → best fit for whole-repo design or prompt-in-unfamiliar-framework work. Slower decode is acceptable where capacity dominates rate. Architecture verified A3B-active (256 experts top-8). |
 | Tool-chain verify loops | `fd-agents-A1-35B` | ~79 tok/s | Purpose-built search→tool→verify chains. Covers qa-agent, perf-security-linter, incident-response. Short 16k context is fine for focused tool runs; not for long-spec tasks. |
 
 > `Model = —` means "not yet assigned." Fill it in during authoring rather than leaving rows

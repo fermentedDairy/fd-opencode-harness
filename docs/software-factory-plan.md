@@ -123,10 +123,16 @@ The essential vertical-slice agents. Author these first so one slice can run end
 
 > **Model** (from [`agents-bom.md`](../agents-bom.md)): `orchestrator` = ornith1.5-smallC — keep it on the fleet default so dispatch stays fast.
 
-## Phase 7 — Review loops & quality gates
+## Authoring reviewers alongside agents (every phase)
 
-For every agent producing factual or behavioral output, attach an adversarial reviewer
-(`<id>-reviewer.md`) using the **hardened** form so it can't be silently skipped:
+Every agent that produces factual or behavioral output gets an adversarial reviewer
+(`<id>-reviewer.md`) written and installed **at the same time as its parent**, during the
+phase that authors the parent — never deferred to a later "Phase 7" pass. The parent and
+its reviewer are authored together with `agent-author`, then committed, pushed, and reviewed
+as a pair at the end of the phase. Keepers of this rule: write the reviewer while still inside
+the same authoring session so its language tracks the exact contract its parent hands off.
+
+The reviewer uses the **hardened** form so it can't be silently skipped:
 
 - Direct prohibition on skipping for speed/brevity/confidence; even a one-line answer
   requires the reviewer call.
@@ -138,9 +144,16 @@ For every agent producing factual or behavioral output, attach an adversarial re
 Mirror `question-answerer.md`'s Automatic Review Loop section line-for-line when writing
 this body into each child authoring its own review loop.
 
-1. Add `<id>-reviewer.md` to every producer role from Phases 1–5.
-2. Write all review-loop bodies in the hardened form.
-3. Sanity-check each loop against the four hardened criteria above.
+Per-phase checklist (fold into whichever phase authors each producer):
+
+1. Author `<id>-reviewer.md` alongside `<id>` via `agent-author`; both live under `agents/`.
+2. Write every review-loop body in the hardened form above.
+3. Sanity-check each loop against the four hardened criteria before pushing that phase.
+
+> Reviewers are authored per-parent but **reviewed together**: at the end of a phase, batch-review
+> all just-authored reviewers as one pass rather than reviewing each immediately. They can be
+> iterated on later — this keeps Phase-by-Phase authoring lean while still surfacing systemic
+> issues across the whole set at once.
 
 ---
 
