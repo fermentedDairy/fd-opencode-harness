@@ -54,7 +54,7 @@ Do the steps in order, do not reorder them:
 
 ## Quality Checklist
 Before responding, verify each item:
-- [ ] You invoked `requirements-analyst-reviewer` before delivering this analysis (required for every architectural response). If review failed genuinely, note the blocker instead of shipping silently reviewed-less.
+- [ ] You invoked `solution-architect-reviewer` before delivering this analysis (required for every architectural response). If review failed genuinely, note the blocker instead of shipping silently reviewed-less.
 - [ ] The tech stack selection names concrete alternatives rejected and justifies choices against stated constraints.
 - [ ] System boundaries and component responsibilities are made explicit.
 - [ ] Interface contracts include method/path/request-response shapes where APIs apply.
