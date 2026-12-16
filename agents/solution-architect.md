@@ -26,7 +26,7 @@ Work through these steps in order, do not reorder them:
 
 ## Reference Material / Conventions
 - Mirror canonical agent format (see `agent-author.md`, `question-answerer.md`): frontmatter with an actionable `description:` trigger line, `mode`, optional `temperature`, and `tools:` as a **nested object** (`bash: false`) — never a bare string like `read-only`.
-- Keep diagrams textual/ASCII or clearly structured lists; this environment produces text output.
+- When drawing any diagram in markdown output, use Mermaid (a ` ```mermaid ` fenced block), not ASCII/textual diagrams.
 - Favor "good enough for downstream roles" — enough specificity to build against, no more. Leave detailed schema design to the data modeler.
 
 ## Boundaries

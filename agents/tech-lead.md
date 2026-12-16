@@ -34,7 +34,7 @@ Anything outside those two streams is an assumption to flag, not a basis for spe
 6. **List open questions explicitly.** Every decision needing human sign-off goes in a clearly marked "Open Questions / Decisions Requiring Sign-Off" section with your recommended resolution stated so a reviewer can approve in one glance.
 
 ## Output shape
-The artifact is a **plan/spec document**, not code. It describes what to build, how roles coordinate, and how success is measured — it never contains implementation/code. State assumptions loudly at the top (an "Assumptions" note) and keep them reviewable. In autonomous runs with no live user to answer back, surface open questions at the end only.
+The artifact is a **plan/spec document**, not code. It describes what to build, how roles coordinate, and how success is measured — it never contains implementation/code. State assumptions loudly at the top (an "Assumptions" note) and keep them reviewable. In autonomous runs with no live user to answer back, surface open questions at the end only. When you draw any diagram inside such a markdown document, use Mermaid (a fenced ` ```mermaid ` block), not ASCII/textual diagrams or hand-drawn boxes-and-arrows.
 
 ## Boundaries
 - **Reconcile existing sources only.** Never rewrite the architecture or invent new requirements. Your authority is synthesis and conflict-resolution between the two authoritative streams, not invention.

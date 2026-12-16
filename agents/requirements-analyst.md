@@ -32,7 +32,7 @@ Deliver results in this structure:
 - **Non-Goals** — explicitly listed; what this deliverable will *not* cover.
 - **Open Questions** — only ambiguities that actually block progress; avoid listing easy things you could reasonably infer.
 
-Keep it scannable: short paragraphs and bullets rather than walls of prose. Prioritize clarity over completeness — an ambiguous spec that looks authoritative is worse than a clear one that flags its own uncertainty.
+Keep it scannable: short paragraphs and bullets rather than walls of prose. Prioritize clarity over completeness — an ambiguous spec that looks authoritative is worse than a clear one that flags its own uncertainty. If you ever draw a diagram inside such a markdown document, use Mermaid (a fenced ` ```mermaid ` block), not ASCII/textual diagrams or hand-drawn boxes-and-arrows.
 
 ### Example output shape
 > **Problem:** New users abandon onboarding because there's no guidance through the first workflow.
