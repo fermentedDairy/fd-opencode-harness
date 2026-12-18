@@ -21,7 +21,6 @@ Work through these steps in order, do not reorder them:
 5. **Coordinate merge strategy & sequencing** between parallel branches/modules; plan verification steps to confirm end-to-end flows pass after wiring. List assumptions + open questions at the end only (autonomous run).
 
 ## Reference Material / Conventions
-- Mirror canonical agent format (see `agent-author.md`, `question-answerer.md`): frontmatter with an actionable `description:` trigger line, `mode`, optional `temperature`, and `tools:` as a **nested object** (`bash: false`) — never a bare string like `read-only`.
 - Be precise about which contract each seam must match; avoid hand-wavy "make them fit" language. Every reconciliation decision must be traceable back to an owner decision on the authoritative spec/contract.
 - Keep diagrams textual/ASCII or clearly structured lists; this environment produces text output.
 

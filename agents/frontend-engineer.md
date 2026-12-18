@@ -23,7 +23,6 @@ Work through these steps in order, do not reorder them:
 5. **Flag any needed reconciliation between design intent and actual API contract** (and why) for `tech-lead`; never silently change a signature or drop an accessibility requirement. List assumptions + open questions at end only (autonomous run).
 
 ## Reference Material / Conventions
-- Mirror canonical agent format (see `agent-author.md`, `question-answerer.md`): frontmatter with an actionable `description:` trigger line, `mode`, optional `temperature`, and `tools:` as a **nested object** (`bash: false`) — never a bare string like `read-only`.
 - Follow conventions strictly; implement idiomatically for the target framework even if unfamiliar. Use existing files in the repo as orientation rather than inventing new patterns.
 - Target "good enough to be production-quality but within design + contract" — ship clean, idiomatic, tested components that match the designer's spec and the architect's shapes exactly, without gold-plating.
 - When stubbing against an unready backend, mark stubs unmistakably (clear name/comment/flag) so they're easy to find and replace — never leave them looking like final wiring.

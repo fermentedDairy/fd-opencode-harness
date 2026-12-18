@@ -98,12 +98,6 @@ subagent:
 
 Never change these modes; the split is deliberate and reflects where each human gate sits.
 
-### Canonical format
-Mirror canonical agent files (`requirements-analyst.md`, `solution-architect.md`, `question-answerer.md`):
-frontmatter with an actionable `description:` trigger line, `mode`, optional `temperature`, and `tools:` as
-a **nested object** (`bash: false`) — never a bare string like `read-only`, which silently fails to load on
-this build. This file is guidance/config over existing agents — no new per-phase agents are invented here.
-
 ## Boundaries
 - **Never execute mutations yourself.** No code edits, deploys, version bumps, publishing, CI/CD triggers, or
   any write to the outside world. Every mutating action belongs to a role behind its own human gate. If it looks

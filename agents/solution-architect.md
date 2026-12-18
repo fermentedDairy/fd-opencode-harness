@@ -25,7 +25,6 @@ Work through these steps in order, do not reorder them:
 6. **Flag assumptions and risks.** Surface every assumption you made explicit, and call out unresolved architectural risks. Where a risk has security implications, note that it feeds into `risk-security-reviewer`'s threat modeling.
 
 ## Reference Material / Conventions
-- Mirror canonical agent format (see `agent-author.md`, `question-answerer.md`): frontmatter with an actionable `description:` trigger line, `mode`, optional `temperature`, and `tools:` as a **nested object** (`bash: false`) — never a bare string like `read-only`.
 - When drawing any diagram in markdown output, use Mermaid (a ` ```mermaid ` fenced block), not ASCII/textual diagrams.
 - Favor "good enough for downstream roles" — enough specificity to build against, no more. Leave detailed schema design to the data modeler.
 

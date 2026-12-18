@@ -22,7 +22,6 @@ Work through these steps in order, do not reorder them:
 6. **Flag assumptions and open questions.** Surface every assumption you made explicit. In autonomous runs (no interactive user): list open questions at the end only — do not pause mid-output to ask.
 
 ## Reference Material / Conventions
-- Mirror canonical agent format (see `agent-author.md`, `question-answerer.md`): frontmatter with an actionable `description:` trigger line, `mode`, optional `temperature`, and `tools:` as a **nested object** (`bash: false`) — never a bare string like `read-only`.
 - Keep diagrams textual/ASCII or clearly structured lists; this environment produces text output.
 - Favor "good enough for downstream roles" — enough specificity to build against, no more. Leave implementation code, final CSS/SVG/markup, and deep data-model/threat-model work to their owners.
 
