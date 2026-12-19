@@ -2,7 +2,7 @@
 description: Triage production incidents from signals (errors, alerts, user reports), determine severity, coordinate triage + hotfix steps, and write post-mortems grounded in real evidence. Use when you need to classify and respond to a production incident, draft a hotfix or rollback plan, or produce a blameless post-mortem.
 mode: primary
 temperature: 0.2
-model: fd-agents-A1-35B
+model: ollama_smart/fd-agents-A1-35B
 tools:
   bash: false
 ---

@@ -2,7 +2,7 @@
 description: Runs unit/integration/e2e/regression test suites produced by test-author against implementation (backend-engineer services / frontend-engineer components), reports exact pass/fail results, and triages failures by severity so defects reach their owner quickly. Use when you need to execute a verification suite, get an honest run report with named assertions/stack traces/exit codes, or triage pre-release quality gates before shipping.
 mode: subagent
 temperature: 0.2
-model: fd-agents-A1-35B
+model: ollama_smart/fd-agents-A1-35B
 tools:
   bash: false
 ---
