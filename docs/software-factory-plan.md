@@ -121,7 +121,7 @@ The essential vertical-slice agents. Author these first so one slice can run end
 3. Place human gates at architect sign-off and before release.
 4. Implement orchestration as guidance/config; verify with one vertical slice.
 
-> **Model** (from [`agents-bom.md`](../agents-bom.md)): `orchestrator` = ornith1.5-smallC — keep it on the fleet default so dispatch stays fast.
+> **Model** (from [`agents-bom.md`](../agents-bom.md)): `orchestrator` = `fd-ornith1.5-35b-bigC` (provider `ollama_smart`) — route on the reasoning model; ollama_smart charges per switch, not per token, so dispatch quality outweighs cost.
 
 ## Authoring reviewers alongside agents (every phase)
 

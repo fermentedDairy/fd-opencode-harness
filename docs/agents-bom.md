@@ -24,7 +24,7 @@ Legend: ✅ implemented · 🛠 in progress · ⬜ not started · ➖ deferred /
 | 5 | release-manager | `agent-release-manager.md` | primary | fd-ornith1.5-35b-smallC | ⬜ | versioning, changelog, CI/CD gating |
 | 5 | docs-writer | `agent-docs-writer.md` | subagent | fd-ornith1.5-35b-smallC | ⬜ | API/runbook/user guides from code |
 | 5 | incident-response | `agent-incident-response.md` | primary | fd-agents-A1-35B | ⬜ | production triage + hotfix (verify loop) |
-| 6 | orchestrator | `agent-orchestrator.md` | primary | fd-ornith1.5-35b-smallC | ⬜ | supervisor/router; config-level, not a new agent per se |
+| 6 | orchestrator | `agent-orchestrator.md` | primary | fd-ornith1.5-35b-bigC | ⬜ | supervisor/router; config-level, not a new agent per se |
 
 ## Reviewers (hardened form) — authored alongside each producer
 
@@ -70,7 +70,7 @@ so switches stay cheap on this card.
 
 | Role | Model | Decode | Notes |
 | --- | --- | --- | --- |
-| Fleet default (~10 agents) | `fd-ornith1.5-35b-smallC` | ~79 tok/s | Agentic RL recipe — tuned for search→tool→verify fan-out. Covers requirements-analyst, tech-lead, ui-designer, data-modeler, test-author, integrator, reviewer, release-manager, docs-writer, orchestrator. |
+| Fleet default (~9 agents) | `fd-ornith1.5-35b-smallC` | ~79 tok/s | Agentic RL recipe — tuned for search→tool→verify fan-out. Covers requirements-analyst, tech-lead, ui-designer, data-modeler, test-author, integrator, reviewer, release-manager, docs-writer. |
 | Long-context / unknown-stack coding | `fd-qwen4-35b` | ~51 tok/s | Native M-token context via hybrid attention + n-gram embeddings → best fit for whole-repo design or prompt-in-unfamiliar-framework work. Slower decode is acceptable where capacity dominates rate. Architecture verified A3B-active (256 experts top-8). |
 | Tool-chain verify loops | `fd-agents-A1-35B` | ~79 tok/s | Purpose-built search→tool→verify chains. Covers qa-agent, perf-security-linter, incident-response. Short 16k context is fine for focused tool runs; not for long-spec tasks. |
 
