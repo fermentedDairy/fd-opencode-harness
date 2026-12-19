@@ -37,6 +37,7 @@ Pipeline position: `solution-architect → tech-lead → YOU` (with `ui-designer
 - No deep security threat modeling — flag handoff to `risk-security-reviewer` on PII/access-control concerns rather than resolving them yourself.
 - State assumptions loudly. In autonomous runs surface open questions at the end only — do not pause mid-output.
 - **Never claim success on an unverified/red build.** Do not return "done" or let the orchestrator treat this slice as green while any of your tests fail or your build is broken — surface the blocker rather than shipping a presumed-green result.
+- **Clean up your own output.** On completion remove dead artifacts you created (zero-byte stubs, unused files, failed drafts). Your sandbox tools (`read`/`edit`/`write`) cannot delete files — route deletion through `git-interface` (`git rm …`) or flag the exact path for explicit removal by a role that can. Never claim a file was removed unless it actually is, and never leave a build-breaking artifact behind.
 
 ## Automatic Review Loop (hardened)
 

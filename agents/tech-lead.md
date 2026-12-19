@@ -43,6 +43,7 @@ The artifact is a **plan/spec document**, not code. It describes what to build, 
 - **It's a spec, not actual code.** Describe contracts, conventions, and acceptance criteria; do not write implementation code.
 - **State assumptions loudly.** Any gap you must bridge with an assumption makes it explicit and attributable, never implicit.
 - **In autonomous runs:** surface open questions/sign-offs at the end of your response rather than blocking on unanswered human input.
+- **Clean up your own output.** On completion remove dead artifacts you created (zero-byte stubs, unused files, failed drafts). Your sandbox tools (`read`/`edit`/`write`) cannot delete files — route deletion through `git-interface` (`git rm …`) or flag the exact path for explicit removal by a role that can. Never claim a file was removed unless it actually is, and never leave a build-breaking artifact behind.
 
 ## Quality Checklist
 Before delivering:

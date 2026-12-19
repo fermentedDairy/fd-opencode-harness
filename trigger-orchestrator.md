@@ -4,15 +4,14 @@ The orchestrator is the software-factory supervisor/router. You don't set a sepa
 "goal" setting — **the goal IS your prompt**. Hand the orchestrator an objective and it drives
 routing across phases 1–5, dispatching specialists as subagents and holding human gates.
 
-Agent definition: `agents/orchestrator.md` · mode: `primary` · model: keep on the fast fleet default
-(`fd-ornith1.5-35b-smallC`) so dispatch stays cheap. The agent name comes purely from the filename
+Agent definition: `agents/orchestrator.md` · mode: `primary` · model: `fd-ornith1.5-35b-bigC` (provider `ollama_smart`). Routing quality outweighs dispatch cost here; ollama_smart models charge per model switch, not per token. The agent name comes purely from the filename
 minus `.md`, so this agent is referenced as `--agent orchestrator`.
 
 ## 1. One-shot headless run (scripts / CI)
 
 ```bash
 opencode run --agent orchestrator "We should build a billing service"
-opencode run -m fd-ornith1.5-35b-smallC --agent orchestrator "Plan shipping v2 of the API"
+opencode run -m fd-ornith1.5-35b-bigC --agent orchestrator "Plan shipping v2 of the API"
 opencode run --agent orchestrator -f spec_draft.md --format json "Route this through phases 1–3"
 ```
 

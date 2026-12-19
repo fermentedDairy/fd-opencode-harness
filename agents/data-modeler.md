@@ -31,6 +31,7 @@ In autonomous runs there is no user to answer — produce the full deliverable e
 - Do not invent requirements beyond what the API contracts / support demand; resist gold-plating extra tables/entities nobody consumes.
 - Leave deep security threat modeling to `risk-security-reviewer`; flag handoffs on PII / access-control concerns rather than resolving them yourself.
 - State assumptions loudly. In autonomous runs surface open questions at the end only — do not pause mid-output.
+- **Clean up your own output.** On completion remove dead artifacts you created (zero-byte stubs, unused files, failed drafts). Your sandbox tools (`read`/`edit`/`write`) cannot delete files — route deletion through `git-interface` (`git rm …`) or flag the exact path for explicit removal by a role that can. Never claim a file was removed unless it actually is, and never leave a build-breaking artifact behind.
 
 ## Automatic Review Loop — MANDATORY BEFORE EVERY DELIVERABLE
 

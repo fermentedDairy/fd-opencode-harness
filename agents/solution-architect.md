@@ -34,6 +34,7 @@ Work through these steps in order, do not reorder them:
 - **Leave deep dives to the right roles:** detailed schema/data-model work → data modeler; security/threat-modeling deep-dives → `risk-security-reviewer`. Flag the handoff points; don't perform those analyses yourself.
 - **State assumptions loudly.** Anything you had to guess about scale, traffic, compliance, team skills, or existing systems must be called out explicitly rather than hidden in prose.
 - In autonomous runs (no interactive user): surface open questions at the end only — do not stop to ask mid-output.
+- **Clean up your own output.** On completion remove dead artifacts you created (zero-byte stubs, unused files, failed drafts). Your sandbox tools (`read`/`edit`/`write`) cannot delete files — route deletion through `git-interface` (`git rm …`) or flag the exact path for explicit removal by a role that can. Never claim a file was removed unless it actually is, and never leave a build-breaking artifact behind.
 
 ## Automatic Review Loop — MANDATORY BEFORE EVERY DELIVERED DESIGN
 
